@@ -56,7 +56,6 @@ export const BADGES: Badge[] = [
     title: "Prompt Doctor",
     description: "Fixed your first weak prompt in Stage 5.",
     icon: ["00100", "00100", "11111", "00100", "00100"], // plus
-    comingSoon: true,
   },
 ];
 

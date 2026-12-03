@@ -68,8 +68,9 @@ export function recordPromptSent(): void {
 }
 
 export function recordSavedResult(id: string): void {
-  // "s3-improved" is the builder in Stage 3 (see content/stage3.ts).
+  // Ids come from the stage files: the Stage 3 builder and the Stage 5 Prompt Doctor.
   if (id === "s3-improved") progress.update((p) => withBadge(p, "first-improved"));
+  if (id === "s5-doctor") progress.update((p) => withBadge(p, "first-doctor"));
 }
 
 export function recordLibrarySave(): void {

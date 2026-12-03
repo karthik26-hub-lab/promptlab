@@ -164,6 +164,36 @@ export interface TemplateBlock {
   text: string;
 }
 
+/**
+  Prompt Doctor: pick a weak prompt ("patient"), rewrite it, optionally get
+  AI feedback against the checklist, then run both and compare.
+*/
+export interface DoctorBlock {
+  type: "doctor";
+  heading?: string;
+  intro?: string;
+  patients: { name: string; prompt: string; symptoms: string[] }[];
+  saveAs: string; // saved after the first successful "Run both" (unlocks checkpoint + badge)
+}
+
+/** Run a prompt, then send the answer back with a follow-up like "review your answer". */
+export interface SelfCheckBlock {
+  type: "selfCheck";
+  heading?: string;
+  intro?: string;
+  prompt: string;
+  followUps: { label: string; text: string }[];
+}
+
+/** Spot the mistake: tap the lines of an AI answer you don't trust, then check. Works without a key. */
+export interface SpotBlock {
+  type: "spot";
+  heading?: string;
+  intro?: string;
+  question: string; // what the "learner" asked
+  lines: { text: string; problem?: string }[]; // problem set = this line is wrong; text explains why
+}
+
 /** End-of-stage box: a short wrap-up and the button to the next stage. */
 export interface CheckpointBlock {
   type: "checkpoint";
@@ -189,4 +219,7 @@ export type Block =
   | ExperimentBlock
   | PlacementBlock
   | TemplateBlock
+  | DoctorBlock
+  | SelfCheckBlock
+  | SpotBlock
   | CheckpointBlock;

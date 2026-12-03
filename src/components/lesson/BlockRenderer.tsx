@@ -13,6 +13,8 @@ import { AnalogyView, AnatomyView } from "./StructureBlocks";
 import { TourView } from "./TourView";
 import { CompareBlockView, PracticeBlockView } from "./ToolBlocks";
 import { PlacementView } from "./PlacementView";
+import { DoctorView } from "./DoctorView";
+import { SelfCheckView, SpotView } from "./CheckBlocks";
 import { CopyButton } from "../tools/CopyButton";
 
 export function BlockRenderer({ blocks, stageId }: { blocks: Block[]; stageId: number }) {
@@ -74,6 +76,12 @@ export function BlockRenderer({ blocks, stageId }: { blocks: Block[]; stageId: n
                 <CopyButton text={block.text} label="Copy template" />
               </div>
             );
+          case "doctor":
+            return <DoctorView key={i} block={block} />;
+          case "selfCheck":
+            return <SelfCheckView key={i} block={block} />;
+          case "spot":
+            return <SpotView key={i} block={block} />;
           case "checkpoint":
             return <CheckpointView key={i} block={block} stageId={stageId} />;
         }
