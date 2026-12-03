@@ -15,6 +15,7 @@ import { CompareBlockView, PracticeBlockView } from "./ToolBlocks";
 import { PlacementView } from "./PlacementView";
 import { DoctorView } from "./DoctorView";
 import { SelfCheckView, SpotView } from "./CheckBlocks";
+import { CapstoneView, PlaybookView } from "./Stage6Blocks";
 import { CopyButton } from "../tools/CopyButton";
 
 export function BlockRenderer({ blocks, stageId }: { blocks: Block[]; stageId: number }) {
@@ -82,6 +83,10 @@ export function BlockRenderer({ blocks, stageId }: { blocks: Block[]; stageId: n
             return <SelfCheckView key={i} block={block} />;
           case "spot":
             return <SpotView key={i} block={block} />;
+          case "playbook":
+            return <PlaybookView key={i} block={block} />;
+          case "capstone":
+            return <CapstoneView key={i} block={block} />;
           case "checkpoint":
             return <CheckpointView key={i} block={block} stageId={stageId} />;
         }

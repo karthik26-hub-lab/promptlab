@@ -32,9 +32,13 @@ export function CheckpointView({ block, stageId }: { block: CheckpointBlock; sta
             <span className="label checkpoint__done">
               <StatusDot tone="on" /> Completed
             </span>
-            {next && (
+            {next ? (
               <Link to={`/stage/${next.id}`} className="btn btn--primary label">
                 Next: {stageNum(next.id)} {next.short} →
+              </Link>
+            ) : (
+              <Link to="/progress" className="btn btn--primary label">
+                See your progress and badges →
               </Link>
             )}
           </>

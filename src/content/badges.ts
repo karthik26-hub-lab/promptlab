@@ -10,7 +10,9 @@ export type BadgeId =
   | "stage-complete"
   | "foundations"
   | "first-saved"
-  | "first-doctor";
+  | "first-doctor"
+  | "builder"
+  | "graduate";
 
 export interface Badge {
   id: BadgeId;
@@ -56,6 +58,18 @@ export const BADGES: Badge[] = [
     title: "Prompt Doctor",
     description: "Fixed your first weak prompt in Stage 5.",
     icon: ["00100", "00100", "11111", "00100", "00100"], // plus
+  },
+  {
+    id: "builder",
+    title: "Builder",
+    description: "Wrote a build prompt for your own app in Stage 6.",
+    icon: ["11111", "11111", "00100", "00100", "00100"], // hammer
+  },
+  {
+    id: "graduate",
+    title: "Graduate",
+    description: "Completed all six stages of PromptLab.",
+    icon: ["00100", "11111", "01110", "01010", "10001"], // star
   },
 ];
 

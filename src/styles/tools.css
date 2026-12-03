@@ -253,3 +253,17 @@
 .placement__article summary:hover {
   color: var(--text);
 }
+
+/* ---- Playbooks (Stage 6) ---- */
+.segmented--wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.playbook {
+  margin-bottom: var(--s3);
+}
+
+.playbook__gap {
+  margin-top: var(--s4);
+}

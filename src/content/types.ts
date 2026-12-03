@@ -194,6 +194,23 @@ export interface SpotBlock {
   lines: { text: string; problem?: string }[]; // problem set = this line is wrong; text explains why
 }
 
+/** Real-life playbooks in tabs: when to use, a fill-in template, a pro move, and a practice box. */
+export interface PlaybookBlock {
+  type: "playbook";
+  heading?: string;
+  intro?: string;
+  books: { name: string; when: string; template: string; proMove: string }[];
+}
+
+/** Capstone: write a build prompt from a skeleton, get AI feedback against a checklist. */
+export interface CapstoneBlock {
+  type: "capstone";
+  heading?: string;
+  intro?: string;
+  skeleton: string;
+  saveAs: string; // saved after feedback (unlocks checkpoint + Builder badge)
+}
+
 /** End-of-stage box: a short wrap-up and the button to the next stage. */
 export interface CheckpointBlock {
   type: "checkpoint";
@@ -222,4 +239,6 @@ export type Block =
   | DoctorBlock
   | SelfCheckBlock
   | SpotBlock
+  | PlaybookBlock
+  | CapstoneBlock
   | CheckpointBlock;

@@ -68,9 +68,10 @@ export function recordPromptSent(): void {
 }
 
 export function recordSavedResult(id: string): void {
-  // Ids come from the stage files: the Stage 3 builder and the Stage 5 Prompt Doctor.
+  // Ids come from the stage files: Stage 3 builder, Stage 5 Prompt Doctor, Stage 6 capstone.
   if (id === "s3-improved") progress.update((p) => withBadge(p, "first-improved"));
   if (id === "s5-doctor") progress.update((p) => withBadge(p, "first-doctor"));
+  if (id === "s6-capstone") progress.update((p) => withBadge(p, "builder"));
 }
 
 export function recordLibrarySave(): void {
@@ -83,6 +84,7 @@ export function markStageComplete(stageId: number): void {
     let next: Progress = { ...p, completedStages: [...p.completedStages, stageId].sort((a, b) => a - b) };
     next = withBadge(withToday(next), "stage-complete");
     if ([1, 2, 3].every((s) => next.completedStages.includes(s))) next = withBadge(next, "foundations");
+    if ([1, 2, 3, 4, 5, 6].every((s) => next.completedStages.includes(s))) next = withBadge(next, "graduate");
     return next;
   });
 }
